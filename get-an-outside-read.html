@@ -280,6 +280,8 @@ button.cta{border:0; cursor:pointer; font:inherit; font-size:.9375rem; font-weig
 </style>
 
 <style>
+/* LE MENU SUR TELEPHONE (27/11/2026) : avec « Partnering », quatre liens ne tiennent plus sur une ligne de 390 px. */
+@media(max-width:640px){.barre__liens{flex-wrap:wrap; gap:.5rem 1.1rem}}
 .barre__liens .barre__btn{background:var(--gold); color:var(--navy); border-radius:2px;
   padding:.55rem 1rem; border-bottom:0; letter-spacing:.1em}
 .barre__liens .barre__btn:hover{background:var(--gold-soft); color:var(--navy);
@@ -288,7 +290,7 @@ button.cta{border:0; cursor:pointer; font:inherit; font-size:.9375rem; font-weig
 </style>
 </head>
 <body>
-<nav class="barre"><a class="barre__nom" href="/">Tom Scally <span>Signal Shift</span></a><div class="barre__liens"><a href="/about-tom.html">About Tom</a><a href="/faq.html">FAQ</a><a class="barre__btn" href="https://calendly.com/tscally/call">Schedule a Conversation</a></div></nav>
+<nav class="barre"><a class="barre__nom" href="/">Tom Scally <span>Signal Shift</span></a><div class="barre__liens"><a href="/about-tom.html">About Tom</a><a href="/faq.html">FAQ</a><a href="/partnering.html">Partnering</a><a class="barre__btn" href="https://calendly.com/tscally/call">Schedule a Conversation</a></div></nav>
 <section class="bande bande--navy" style="padding-bottom:clamp(2.25rem,4vw,3.25rem)">
   <div class="dedans prose">
     <span class="etiq">Get an Outside Read</span>
