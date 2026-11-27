@@ -296,74 +296,172 @@ button.cta{border:0; cursor:pointer; font:inherit; font-size:.9375rem; font-weig
 .barre__liens .barre__btn[aria-current="page"]{color:var(--navy)}
 </style>
 <style>
-/* LA PAGE PARTENAIRES (27/11/2026) : le texte de Tom, repris de getsignalshift.com/partnering. */
-.etapes{display:grid; gap:clamp(1.25rem,3vw,2rem); margin-top:2.75rem}
-@media(min-width:820px){.etapes{grid-template-columns:repeat(3,1fr)}}
-.etapes .carte b{display:block; font-family:"DM Sans",sans-serif; font-size:var(--t-label); font-weight:700;
-  letter-spacing:.16em; text-transform:uppercase; color:var(--or-encre, var(--gold)); margin-bottom:.8rem}
-.bande--navy .liste li{color:var(--sur-navy-2); border-top-color:var(--bord-navy)}
+/* LA PAGE PARTENAIRES (27/11/2026) : le texte de Tom, repris de getsignalshift.com/partnering, dans la
+   presentation du site (bandes, cartes, polices, couleurs). Une seule piece forte : la maquette du rapport en
+   marque blanche, a droite du titre, qui montre ce que le partenaire revend. */
+.pt-haut{display:grid; gap:clamp(2.5rem,5vw,4.5rem); align-items:center}
+@media(min-width:960px){.pt-haut{grid-template-columns:1.05fr .95fr}}
+.pt-haut h1{font-size:clamp(2.4rem,5.4vw,3.9rem); line-height:1.06}
+.pt-haut h1 span{display:block; color:var(--gold)}
+/* La maquette : deux feuilles, celle du dessous a la marque Signal Shift, celle du dessus a la marque du partenaire. */
+.mq{position:relative; max-width:30rem; margin:0 auto; width:100%; padding:1.5rem 1.5rem 2.5rem 0}
+.mq__dessous{position:absolute; inset:0 0 1rem 1.5rem; background:var(--navy-light); border:1px solid var(--bord-navy);
+  border-radius:3px; transform:rotate(3deg)}
+.mq__dessous span{position:absolute; right:1.1rem; bottom:1rem; font-size:.62rem; font-weight:700; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--gold)}
+.mq__feuille{position:relative; background:#fff; border-radius:3px; box-shadow:0 30px 70px rgba(0,0,0,.45);
+  color:var(--ink-2); font-size:.78rem; line-height:1.5; overflow:hidden}
+.mq__marque{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 1.25rem;
+  background:#2b2f36; color:#fff}
+.mq__logo{display:flex; align-items:center; gap:.55rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; font-size:.7rem}
+.mq__logo i{display:block; width:1.35rem; height:1.35rem; border-radius:50%; border:2px solid #fff; position:relative}
+.mq__logo i::after{content:""; position:absolute; inset:4px; border-radius:50%; background:#fff}
+.mq__marque small{font-size:.6rem; letter-spacing:.14em; text-transform:uppercase; color:#b9bec7}
+.mq__corps{padding:1.15rem 1.25rem 1.25rem}
+.mq__titre{font-family:"Playfair Display",Georgia,serif; font-size:1.15rem; font-weight:700; color:var(--ink); line-height:1.2}
+.mq__pour{font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); margin:.35rem 0 .9rem}
+.mq__ligne{height:.42rem; border-radius:2px; background:#e6e4de; margin:.38rem 0}
+.mq__lentilles{display:grid; grid-template-columns:repeat(3,1fr); gap:.45rem; margin:1rem 0}
+.mq__lentilles div{border:1px solid var(--bord); border-top:2px solid var(--gold); padding:.5rem .55rem}
+.mq__lentilles b{display:block; font-family:"Playfair Display",serif; font-size:.85rem; color:var(--ink)}
+.mq__lentilles span{display:block; font-size:.56rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--or-encre); margin-top:.2rem}
+.mq__jugement{background:var(--navy); color:#fff; padding:.7rem .85rem; border-radius:2px; font-size:.62rem;
+  letter-spacing:.16em; text-transform:uppercase; font-weight:700}
+.mq__jugement b{color:var(--gold)}
+.mq__pied{margin-top:.85rem; font-size:.58rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3)}
+.mq__legende{margin-top:1.35rem; text-align:center; font-size:var(--t-note); color:var(--sur-navy-3)}
+/* Les cartes numerotees et les grilles */
+.pt-grille{display:grid; gap:1.1rem; margin-top:2.5rem}
+@media(min-width:720px){.pt-grille{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.pt-grille--4{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1100px){.pt-grille--3{grid-template-columns:repeat(3,1fr)}}
+.pt-grille .carte{position:relative}
+.pt-num{display:block; font-family:"Playfair Display",serif; font-size:2.25rem; font-weight:700; color:var(--gold); line-height:1; margin-bottom:1rem}
+.pt-grille .carte h3{font-size:1.2rem; margin-bottom:.6rem}
+.pt-q{font-family:"Playfair Display",Georgia,serif; font-size:1.25rem; line-height:1.35; color:var(--ink); margin:0}
+.pt-deux{display:grid; gap:clamp(2rem,5vw,4rem); align-items:start}
+@media(min-width:960px){.pt-deux{grid-template-columns:1fr 1fr}}
+/* Les trois etapes, reliees par un trait d'or */
+.etapes{display:grid; gap:1.1rem; margin-top:2.75rem; position:relative}
+@media(min-width:820px){.etapes{grid-template-columns:repeat(3,1fr)}
+  .etapes::before{content:""; position:absolute; top:2.35rem; left:8%; right:8%; height:1px; background:var(--gold)}}
+.etapes .carte{position:relative; text-align:center}
+.etapes .rond{display:flex; align-items:center; justify-content:center; width:2.6rem; height:2.6rem; margin:0 auto 1.1rem;
+  border-radius:50%; background:var(--navy); color:var(--gold); font-family:"Playfair Display",serif; font-weight:700; font-size:1.1rem}
+.etapes .carte b{display:block; font-size:var(--t-label); font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--or-encre); margin-bottom:.6rem}
+.bande--navy .liste li{color:var(--sur-navy); border-top-color:var(--bord-navy)}
+.cadre .carte h3{font-size:1.5rem; font-family:"Playfair Display",serif; margin-bottom:.5rem}
+.cadre .question{font-weight:600; color:var(--ink)}
+.moutarde{color:var(--or-encre); font-weight:600}
+.pt-tom{display:grid; gap:clamp(2rem,5vw,4rem); align-items:center}
+@media(min-width:900px){.pt-tom{grid-template-columns:minmax(220px,320px) 1fr}}
+.pt-tom img{width:100%; max-width:320px; height:auto; display:block;
+  -webkit-mask-image:linear-gradient(to bottom,#000 75%,transparent 100%); mask-image:linear-gradient(to bottom,#000 75%,transparent 100%)}
+.final{text-align:center}
+.final .prose{margin:1.5rem auto 0}
+.final .boutons{justify-content:center}
 </style>
 </head>
 <body>
 <nav class="barre"><a class="barre__nom" href="/">Tom Scally <span>Signal Shift</span></a><div class="barre__liens"><a href="/about-tom.html">About Tom</a><a href="/faq.html">FAQ</a><a href="/partnering.html" aria-current="page">Partnering</a><a class="barre__btn" href="https://calendly.com/tscally/call">Schedule a Conversation</a></div></nav>
 
 <section class="bande bande--navy">
-  <div class="dedans prose">
-    <span class="etiq">Partnering</span>
-    <h1 style="font-size:clamp(2.25rem,5.4vw,3.5rem)">Partner with Signal Shift</h1>
-    <p class="lead" style="margin-top:1.5rem">Help clients understand how their story actually landed &mdash; and strengthen your offering with clearer next-step guidance.</p>
-  </div>
-</section>
-
-<section class="bande bande--creme">
-  <div class="dedans prose">
-    <p>Signal Shift helps partners move beyond reporting and into real strategic insight, without replacing your role. Most clients can see where communication appeared. Far fewer understand whether it actually strengthened credibility, shifted perception, or improved positioning. That gap creates blind spots in strategy, investor conversations, and next-step planning.</p>
-    <p class="souligne">Signal Shift provides a clear external read that complements PR, IR, and advisory work.</p>
-    <p style="margin-top:2.25rem"><b>It helps answer:</b></p>
-    <ul class="liste">
-      <li>Did this actually build authority?</li>
-      <li>What did the market take away?</li>
-      <li>Where are the perception gaps?</li>
-      <li>How does this compare to competitors?</li>
-    </ul>
-  </div>
-</section>
-
-<section class="bande bande--sable">
-  <div class="dedans prose">
-    <span class="etiq">Why Partners use Signal Shift</span>
-    <ul class="liste">
-      <li>Add a differentiated layer beyond PR reporting and media monitoring</li>
-      <li>Give clients clarity on credibility, not just visibility</li>
-      <li>Strengthen conversations with leadership teams</li>
-      <li>Support capital raises, announcements, and positioning moments</li>
-      <li>Bring an external perspective clients don&rsquo;t have internally</li>
-    </ul>
-    <div class="carte" style="margin-top:2.75rem">
-      <h3>White Label Availability</h3>
-      <p>Signal Shift can be offered as a white-labeled authority impact readout.</p>
-      <p style="margin-top:1rem">Your brand remains front and center &mdash; so you can increase deal size, differentiate from commodity reporting, and create smarter post-announcement follow-up without changing workflows.</p>
+  <div class="dedans pt-haut">
+    <div>
+      <span class="etiq">Partnering</span>
+      <h1 style="margin-top:1.25rem">Partner with <span>Signal Shift</span></h1>
+      <p class="lead" style="margin-top:1.5rem; max-width:34rem">Help clients understand how their story actually landed &mdash; and strengthen your offering with clearer next-step guidance.</p>
+      <div class="boutons">
+        <a class="cta cta--plein" href="https://calendly.com/tscally/call">Schedule a Clarity Call &rarr;</a>
+        <a class="cta cta--nu" href="#how">How Partnering Works &darr;</a>
+      </div>
+    </div>
+    <div>
+      <div class="mq" aria-label="Example: a white-labeled Signal Shift readout under a partner's brand">
+        <div class="mq__dessous"><span>Signal Shift methodology</span></div>
+        <div class="mq__feuille">
+          <div class="mq__marque"><span class="mq__logo"><i></i>Your Firm</span><small>Client Readout</small></div>
+          <div class="mq__corps">
+            <div class="mq__titre">Authority Impact Readout</div>
+            <div class="mq__pour">Prepared for your client &middot; after the announcement</div>
+            <div class="mq__ligne" style="width:96%"></div><div class="mq__ligne" style="width:88%"></div><div class="mq__ligne" style="width:72%"></div>
+            <div class="mq__lentilles"><div><b>Trust</b><span>Closer look</span></div><div><b>Traction</b><span>Supports</span></div><div><b>Conditions</b><span>Consider</span></div></div>
+            <div class="mq__ligne" style="width:92%"></div><div class="mq__ligne" style="width:64%"></div>
+            <div class="mq__jugement" style="margin-top:.9rem">Independent Judgment: <b>Adjust</b></div>
+            <div class="mq__pied">Your brand &middot; Signal Shift methodology</div>
+          </div>
+        </div>
+      </div>
+      <p class="mq__legende">Your brand remains front and center.</p>
     </div>
   </div>
 </section>
 
 <section class="bande bande--creme">
   <div class="dedans">
+    <div class="pt-deux">
+      <div class="prose">
+        <p>Signal Shift helps partners move beyond reporting and into real strategic insight, without replacing your role. Most clients can see where communication appeared. Far fewer understand whether it actually strengthened credibility, shifted perception, or improved positioning. That gap creates blind spots in strategy, investor conversations, and next-step planning.</p>
+      </div>
+      <p class="souligne" style="margin-top:0">Signal Shift provides a clear external read that complements PR, IR, and advisory work.</p>
+    </div>
+    <span class="etiq" style="margin-top:3.5rem">It helps answer</span>
+    <div class="pt-grille pt-grille--4">
+      <div class="carte"><span class="pt-num">01</span><p class="pt-q">Did this actually build authority?</p></div>
+      <div class="carte"><span class="pt-num">02</span><p class="pt-q">What did the market take away?</p></div>
+      <div class="carte"><span class="pt-num">03</span><p class="pt-q">Where are the perception gaps?</p></div>
+      <div class="carte"><span class="pt-num">04</span><p class="pt-q">How does this compare to competitors?</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bande bande--sable">
+  <div class="dedans">
+    <span class="etiq">Why Partners use Signal Shift</span>
+    <div class="pt-grille pt-grille--3">
+      <div class="carte"><h3>Beyond Reporting</h3><p>Add a differentiated layer beyond PR reporting and media monitoring.</p></div>
+      <div class="carte"><h3>Credibility, Not Just Visibility</h3><p>Give clients clarity on credibility, not just visibility.</p></div>
+      <div class="carte"><h3>Leadership Conversations</h3><p>Strengthen conversations with leadership teams.</p></div>
+      <div class="carte"><h3>Key Moments</h3><p>Support capital raises, announcements, and positioning moments.</p></div>
+      <div class="carte"><h3>An Outside Perspective</h3><p>Bring an external perspective clients don&rsquo;t have internally.</p></div>
+      <div class="carte" style="background:var(--navy); border-color:var(--navy)"><h3 style="color:#fff">White Label Availability</h3><p style="color:var(--sur-navy)">Signal Shift can be offered as a white-labeled authority impact readout. Your brand remains front and center &mdash; so you can increase deal size, differentiate from commodity reporting, and create smarter post-announcement follow-up without changing workflows.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bande bande--creme" id="how">
+  <div class="dedans">
     <span class="etiq">How Partnering Works</span>
     <h2 style="margin-top:1.25rem">A 3-step structure</h2>
     <div class="etapes">
-      <div class="carte"><b>Step 1</b><p>You introduce Signal Shift into a relevant client conversation.</p></div>
-      <div class="carte"><b>Step 2</b><p>We deliver a Signal Shift Snapshot or PSIR.</p></div>
-      <div class="carte"><b>Step 3</b><p>You remain central to the relationship and strategic direction.</p></div>
+      <div class="carte"><span class="rond">1</span><b>Step 1</b><p>You introduce Signal Shift into a relevant client conversation.</p></div>
+      <div class="carte"><span class="rond">2</span><b>Step 2</b><p>We deliver a Signal Shift Snapshot or PSIR.</p></div>
+      <div class="carte"><span class="rond">3</span><b>Step 3</b><p>You remain central to the relationship and strategic direction.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bande bande--sable cadre">
+  <div class="dedans">
+    <span class="etiq">What the Read Covers</span>
+    <h2 style="margin-top:1.25rem">The Core Framework</h2>
+    <p class="prose" style="margin-top:1.75rem">Every situation is distinct, but the Signal Shift methodology evaluates what is happening around a company through three specific lenses.</p>
+    <div class="pt-grille pt-grille--3">
+      <div class="carte"><h3 class="moutarde">Trust</h3><p class="question">Is your story holding up from the outside?</p><p>We evaluate your external visibility, independent positioning, and market credibility.</p></div>
+      <div class="carte"><h3 class="moutarde">Traction</h3><p class="question">Is your expected commercial momentum developing?</p><p>We isolate objective, observable signs of market progress and customer or partner response.</p></div>
+      <div class="carte"><h3 class="moutarde">Conditions</h3><p class="question">Has the ground shifted beneath your feet?</p><p>We analyze changing buyer behaviors, market developments, and competitor movements.</p></div>
     </div>
   </div>
 </section>
 
 <section class="bande bande--navy">
-  <div class="dedans prose">
-    <span class="etiq">Where this Fits</span>
-    <p class="lead" style="margin-top:1.25rem">Signal Shift is most useful when visibility is high, impact is unclear, or a client needs clearer external perspective before the next move.</p>
-    <ul class="liste">
+  <div class="dedans pt-deux">
+    <div>
+      <span class="etiq">Where this Fits</span>
+      <p class="lead" style="margin-top:1.25rem">Signal Shift is most useful when visibility is high, impact is unclear, or a client needs clearer external perspective before the next move.</p>
+    </div>
+    <ul class="liste" style="margin-top:0">
       <li>After a major announcement or release</li>
       <li>When credibility needs to strengthen</li>
       <li>Ahead of a raise, listing, or key strategic moment</li>
@@ -373,18 +471,19 @@ button.cta{border:0; cursor:pointer; font:inherit; font-size:.9375rem; font-weig
   </div>
 </section>
 
-<section class="bande bande--sable">
-  <div class="dedans prose">
-    <span class="etiq">Explore Partnering</span>
-    <p class="lead" style="margin-top:1.25rem">Let&rsquo;s discuss how Signal Shift can fit into your client work or advisory offering.</p>
-    <div class="boutons" style="margin-top:2rem">
-      <a class="cta cta--plein" href="https://calendly.com/tscally/call">Schedule a Clarity Call &rarr;</a>
-      <a class="cta cta--nu" style="color:var(--navy); border-color:var(--navy)" href="/#exhibit">View a Signal Shift Snapshot</a>
+<section class="bande bande--creme">
+  <div class="dedans pt-tom">
+    <img src="tom.png" alt="Tom Scally">
+    <div class="prose">
+      <span class="etiq">The Perspective Behind Signal Shift</span>
+      <p class="lead" style="margin-top:1.25rem">Signal Shift was developed from years of working with companies across capital markets, communications, business development, and strategic partnerships.</p>
+      <p>That experience has given me a perspective on how companies position themselves, how opportunities actually develop, and how outside conditions can influence momentum.</p>
+      <div class="boutons" style="margin-top:1.75rem"><a class="cta cta--nu" style="color:var(--navy); border-color:var(--navy)" href="/about-tom.html">About Tom &rarr;</a></div>
     </div>
   </div>
 </section>
 
-<section class="bande bande--creme">
+<section class="bande bande--creme" style="padding-top:0">
   <div class="dedans" style="max-width:48rem">
     <span class="etiq">Partner FAQ</span>
     <div class="faq-liste" style="margin-top:1.5rem">
@@ -421,8 +520,16 @@ button.cta{border:0; cursor:pointer; font:inherit; font-size:.9375rem; font-weig
         <p>You use it to guide the next move: tighten positioning, adjust narrative emphasis, improve credibility signals, and (if appropriate) move into ongoing monitoring or advisory cadence.</p>
       </details>
     </div>
-    <div class="boutons" style="margin-top:2.6rem">
+  </div>
+</section>
+
+<section class="bande bande--navy final">
+  <div class="dedans">
+    <span class="etiq" style="display:inline-block">Explore Partnering</span>
+    <h2 style="margin-top:1.25rem">Let&rsquo;s discuss how Signal Shift can fit into your client work or advisory offering.</h2>
+    <div class="boutons">
       <a class="cta cta--plein" href="https://calendly.com/tscally/call">Schedule a Clarity Call &rarr;</a>
+      <a class="cta cta--nu" href="/#exhibit">View a Signal Shift Snapshot</a>
     </div>
   </div>
 </section>
