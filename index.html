@@ -356,6 +356,17 @@ blockquote{font-size:clamp(1.5rem,3vw,2.125rem); font-style:italic; font-weight:
 .synthese h3{font-family:"DM Sans",sans-serif; font-size:var(--t-label); font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin:0 0 .7rem}
 .synthese p{color:var(--sur-navy); margin:0}
 .signal--seul h4{font-size:1.25rem}
+/* Les trois cas de l'accueil (Tom, 12/12/2026) : trois cartes égales, empilées sur téléphone ; le jugement, en bas, se détache. */
+.cas3 .signal{display:flex; flex-direction:column}
+.cas3 .signal h4{margin-bottom:.45rem}
+.signal__secteur{display:block; font-size:var(--t-label); font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--sur-navy-3); margin-bottom:1.3rem}
+.signal__verdict{margin-top:auto; padding:1rem 1.1rem; background:var(--navy-mid); border-left:3px solid var(--gold); border-radius:3px}
+.cas3 .signal > p:last-of-type{margin-bottom:1.5rem}
+.signal__verdict span{display:block; font-size:var(--t-label); font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--sur-navy-3); margin-bottom:.3rem}
+.signal__verdict b{display:block; font-family:"Playfair Display",serif; font-size:1.5rem; letter-spacing:.06em; color:var(--gold); margin-bottom:.4rem}
+.cas3 .signal__verdict p{margin:0; color:var(--sur-navy)}
 .cas__bloc{margin-top:clamp(2.5rem,5vw,3.5rem)}
 .cas__bloc h3{font-size:1.375rem; margin-bottom:.9rem}
 @media(max-width:759px){.scan .scan__tete{display:none}
@@ -467,33 +478,36 @@ blockquote{font-size:clamp(1.5rem,3vw,2.125rem); font-style:italic; font-weight:
 </section>
 
 <!-- ============================ LE CAS ============================ -->
-<!-- Resume executif : Bitcoin Infrastructure (27/11/2026, a la place de l'etude KoreInside retiree a la demande de Tom). -->
 <section class="bande bande--navy" id="exhibit">
+  <!-- Trois cas au lieu de l'étude Bitcoin (Tom, 12/12/2026, « Signal Shift Website: Final Updates »). Informations anonymes et verdict
+       final de chaque Pressure Test terminé (Paul, 12/12) : la carte 2 ne garde pas « TIF district » ni « three weeks post-launch ». -->
   <div class="dedans">
-    <span class="etiq">Methodology in Action: A Pressure Test</span>
-    <h2 style="margin-top:1.25rem">Bitcoin Infrastructure: Executive Summary</h2>
-    <p class="note prose" style="margin-top:1rem">Based on a retrospective Pressure Test of a real company, completed in October 2026. The company&rsquo;s name, the dates, and other identifying details have been removed, and figures are rounded; audience and share of voice are Signal Shift estimates. Public sources only.</p>
-    <p class="lead prose" style="margin-top:1.25rem">The company had just announced the results of an independent security audit and faced the question of how to turn that momentum into lasting trust leadership. This Pressure Test covers what sits outside the company and could affect that objective, through Signal Shift&rsquo;s three lenses: Trust, Traction, and Conditions.</p>
-    <div class="synthese">
-      <h3>Bottom line</h3>
-      <p>On paper, the announcement was a clear win: it dominated the coverage of these audit announcements in its sector during the window, with more than twice the main competitor&rsquo;s mentions and an estimated audience of more than 60 million. In public, the win is thin: more than 80% of the mentions are identical copies of its own release, no journalist added context, the validation that crypto-native buyers trust went to the main competitor, and public blockchain data shows no measurable change in the company&rsquo;s market share after the announcement. Around it, competitors already hold, or have just announced, a more rigorous version of the same audit: compliance is becoming table stakes, and the comparison is moving to the higher level.</p>
+    <span class="etiq">Methodology in Action</span>
+    <h2 style="margin-top:1.25rem">Pressure Tests Across High-Stakes Moments</h2>
+    <p class="lead prose" style="margin-top:1.25rem">A Pressure Test may reinforce the current direction, identify adjustments worth making, or suggest reconsidering the approach. The judgment follows the evidence.</p>
+    <div class="signaux cas3">
+      <div class="signal">
+        <h4>Before the Raise</h4>
+        <span class="signal__secteur">Private-Capital Markets Technology | $40M Raise</span>
+        <p><b>The Question</b>Does external evidence support the company&rsquo;s integrated platform story before investors begin diligence?</p>
+        <p><b>What the Pressure Test Found</b>Publicly filed agreements showed issuers as paying customers while the pitch emphasized brokers and banks; the market-facing brand differed from the legal entities holding registrations; and competitors described overlapping capabilities.</p>
+        <div class="signal__verdict"><span>The Judgment</span><b>ADJUST</b><p>Address customer-record gaps and corporate identity friction before entering investor meetings.</p></div>
+      </div>
+      <div class="signal">
+        <h4>During the Offering</h4>
+        <span class="signal__secteur">Real Estate | $5M Regulation Crowdfunding Offering</span>
+        <p><b>The Question</b>Does market response support the current outreach approach, and is the case clear enough for investors to commit?</p>
+        <p><b>What the Pressure Test Found</b>Repayment terms were described two different ways across the offering statement and deck, third-party validation was not yet visible, and public funding and permit timelines had not been examined.</p>
+        <div class="signal__verdict"><span>The Judgment</span><b>ADJUST</b><p>Align repayment disclosures, establish visible proof of demand, and verify permitting assumptions before spending more on outreach.</p></div>
+      </div>
+      <div class="signal">
+        <h4>After the Launch</h4>
+        <span class="signal__secteur">Regulatory Compliance Services | Category Launch</span>
+        <p><b>The Question</b>Has initial newswire visibility translated into genuine buyer credibility and market traction?</p>
+        <p><b>What the Pressure Test Found</b>Nearly 400 paid postings generated wide theoretical reach, but produced zero independent trade press coverage, no first-page search visibility for key buyer terms, and no named expert authority compared to established rivals.</p>
+        <div class="signal__verdict"><span>The Judgment</span><b>ADJUST</b><p>Shift spend from paid wire distribution to named expert commentary, proprietary research, and trade credibility.</p></div>
+      </div>
     </div>
-    <div class="stats stats--4">
-      <div class="stat"><b>2&times;+</b><span>the main competitor&rsquo;s mentions during the announcement window</span></div>
-      <div class="stat"><b>60M+</b><span>estimated combined audience, against roughly 10 million for the main competitor</span></div>
-      <div class="stat"><b>80%+</b><span>of the mentions are identical copies of the company&rsquo;s own release</span></div>
-      <div class="stat"><b>~2/3</b><span>of the share of voice once each outlet is weighted by tier, against about one-third for the main competitor</span></div>
-    </div>
-    <div class="signaux">
-      <div class="signal signal--seul"><h4>What supports the direction</h4><p>The company owned the window: more than twice the main competitor&rsquo;s mentions, close to two-thirds of the tier-weighted share of voice, and an estimated audience of more than 60 million. Every reader saw the same message, without distortion.</p></div>
-      <div class="signal signal--seul"><h4>What&rsquo;s worth considering</h4><p>Competitors already hold, or have just announced, a more rigorous version of the same audit. The main competitor announced later and still drew the stronger validation.</p></div>
-      <div class="signal signal--seul"><h4>What deserves a closer look</h4><p>More than 80% of the mentions are identical copies of the release, and none added a journalist&rsquo;s context. No measurable change in the company&rsquo;s market share after the announcement.</p></div>
-    </div>
-    <div class="jugement jugement--cas">
-      <h3>The Independent Judgment: <b>Adjust</b></h3>
-      <p>Nothing suggests the direction is wrong: the audit and its announcement worked as a visibility play. Three considerations follow: crypto-native validation (Trust), turning attention into measurable adoption (Traction), and a roadmap to the more rigorous version of the audit (Conditions).</p>
-    </div>
-    <p class="depart__appel moutarde" style="margin-top:2rem">The Pressure Test informs the judgment. Leadership makes the call.</p>
   </div>
 </section>
 
@@ -525,10 +539,10 @@ blockquote{font-size:clamp(1.5rem,3vw,2.125rem); font-style:italic; font-weight:
 <section class="bande bande--navy final">
   <div class="dedans">
     <span class="etiq">Work With Me</span>
-    <h2>Every Situation Is Different.</h2>
-    <p class="lead prose">Every engagement begins with a conversation about the decision you&rsquo;re facing, what you know, and whether an independent Pressure Test could provide useful clarity.</p>
+    <h2>What&rsquo;s your next important move?</h2>
+    <p class="lead prose">Let&rsquo;s discuss whether an independent Pressure Test could help.</p>
     <div class="boutons">
-      <a class="cta cta--plein" href="https://calendly.com/tscally/call">Schedule a Conversation →</a>
+      <a class="cta cta--plein" href="https://calendly.com/tscally/call">Start a Conversation →</a>
     </div>
   </div>
 </section>

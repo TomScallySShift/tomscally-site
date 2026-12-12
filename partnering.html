@@ -340,6 +340,11 @@ button.cta{border:0; cursor:pointer; font:inherit; font-size:.9375rem; font-weig
 .pt-deux{display:grid; gap:clamp(2rem,5vw,4rem); align-items:start}
 @media(min-width:960px){.pt-deux{grid-template-columns:1fr 1fr}}
 /* Les trois etapes, reliees par un trait d'or */
+/* L'encadré du délai sous « How Partnering Works » (Tom, 12/12/2026). */
+.delai{max-width:46rem; margin:clamp(2rem,4vw,2.75rem) auto 0; background:#fff; border:1px solid var(--bord); border-top:3px solid var(--gold);
+  border-radius:3px; padding:clamp(1.25rem,2.6vw,1.75rem); text-align:center}
+.delai b{display:block; font-size:var(--t-label); font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--or-encre); margin-bottom:.6rem}
+.delai p{margin:0; color:var(--ink-2)}
 .etapes{display:grid; gap:1.1rem; margin-top:2.75rem; position:relative}
 @media(min-width:820px){.etapes{grid-template-columns:repeat(3,1fr)}
   .etapes::before{content:""; position:absolute; top:2.35rem; left:8%; right:8%; height:1px; background:var(--gold)}}
@@ -364,8 +369,8 @@ button.cta{border:0; cursor:pointer; font:inherit; font-size:.9375rem; font-weig
   <div class="dedans pt-haut">
     <div>
       <span class="etiq">Partner with Signal Shift</span>
-      <h1 style="margin-top:1.25rem">Give your clients an independent <span>&ldquo;Pressure Test&rdquo; before their next big move.</span></h1>
-      <p class="lead" style="margin-top:1.5rem; max-width:34rem">Signal Shift is a white-label, project-based diagnostic that helps IR, PR, and advisory firms validate client positioning against broader market reality, without replacing your team or changing your workflow.</p>
+      <h1 style="margin-top:1.25rem">Give your clients an independent perspective <span>before a decision that&rsquo;s expensive to get wrong.</span></h1>
+      <p class="lead" style="margin-top:1.5rem; max-width:34rem">Signal Shift works alongside strategic advisors, investor relations firms, and other trusted intermediaries, evaluating external evidence before their clients commit significant time, capital, or credibility.</p>
       <div class="boutons">
         <a class="cta cta--plein" href="https://calendly.com/tscally/call">Schedule a Conversation &rarr;</a>
         <a class="cta cta--nu" href="/#exhibit">View a Sample Pressure Test &darr;</a>
@@ -395,7 +400,7 @@ button.cta{border:0; cursor:pointer; font:inherit; font-size:.9375rem; font-weig
 <section class="bande bande--creme">
   <div class="dedans">
     <span class="etiq">The Problem We Solve for Partners</span>
-    <h2 style="margin-top:1.25rem">Your team executes the strategy. We provide the MRI.</h2>
+    <h2 style="margin-top:1.25rem">Independent evidence. Stronger strategic advice.</h2>
     <div class="pt-deux" style="margin-top:2rem">
       <p class="prose">Even the best IR and PR programs hit resistance when a client&rsquo;s internal assumptions don&rsquo;t match what the broader market actually sees. Coverage reports show where a story appeared, but they don&rsquo;t tell leadership whether external conditions support their upcoming raise, launch, or strategic move.</p>
       <p class="souligne" style="margin-top:0">Signal Shift acts as an independent diagnostic layer, giving you objective, third-party evidence to back up your strategic advice and guide high-stakes client conversations.</p>
@@ -420,10 +425,10 @@ button.cta{border:0; cursor:pointer; font:inherit; font-size:.9375rem; font-weig
   <div class="dedans">
     <span class="etiq">Why Firms Partner With Signal Shift</span>
     <div class="pt-grille pt-grille--4">
-      <div class="carte"><h3>Add a High-Margin Deliverable</h3><p>Offer a concrete, project-based diagnostic that increases deal size without adding headcount or ongoing overhead.</p></div>
-      <div class="carte"><h3>Back Up Your Advice</h3><p>Use independent external data to help stubborn leadership teams see why a narrative needs to shift.</p></div>
+      <div class="carte"><h3>Add an Independent Advisory Capability</h3><p>Offer a concrete, project-based diagnostic that increases deal size without adding headcount or ongoing overhead.</p></div>
+      <div class="carte"><h3>Back Up Your Advice</h3><p>Use independent external data to help leadership evaluate critical assumptions and see why a narrative needs to shift.</p></div>
       <div class="carte" style="background:var(--navy); border-color:var(--navy)"><h3 style="color:#fff">Keep Your Brand Front and Center</h3><p style="color:var(--sur-navy)">Deliver the Pressure Test completely white-labeled under your firm&rsquo;s banner.</p></div>
-      <div class="carte"><h3>Zero Threat to Your Retainer</h3><p>We don&rsquo;t do ongoing execution, media outreach, or investor relations. You remain the surgeon; we just provide the scan.</p></div>
+      <div class="carte"><h3>Your Client Relationship Stays Yours</h3><p>We don&rsquo;t do ongoing execution, media outreach, or investor relations.</p></div>
     </div>
   </div>
 </section>
@@ -451,6 +456,8 @@ button.cta{border:0; cursor:pointer; font:inherit; font-size:.9375rem; font-weig
       <div class="carte"><span class="rond">2</span><b>We Run the Pressure Test</b><p>With minimal inputs from your team, we analyze the broader external evidence and deliver a concise, white-labeled readout.</p></div>
       <div class="carte"><span class="rond">3</span><b>You Lead the Next Step</b><p>You present the findings (Proceed, Adjust, or Reconsider) and lead the resulting strategic or execution work.</p></div>
     </div>
+    <!-- L'encadré du délai (Tom, 12/12/2026) ; « 3-5 » comme dans la FAQ. -->
+    <div class="delai"><b>Fast Turnaround: 3-5 Business Days</b><p>Focused, project-based Pressure Tests built to fit live deal timelines, board meetings, and raise preparation.</p></div>
   </div>
 </section>
 
@@ -484,7 +491,7 @@ button.cta{border:0; cursor:pointer; font:inherit; font-size:.9375rem; font-weig
       </details>
       <details>
         <summary>Is this an ongoing subscription?</summary>
-        <p>No. Signal Shift is strictly project-based. Clients use a Pressure Test when there is a specific reason to look more closely, like an MRI before a major decision.</p>
+        <p>No. Signal Shift is strictly project-based. Clients use a Pressure Test when there is a specific reason to look more closely before a major decision.</p>
       </details>
     </div>
   </div>
@@ -493,9 +500,10 @@ button.cta{border:0; cursor:pointer; font:inherit; font-size:.9375rem; font-weig
 <section class="bande bande--navy final">
   <div class="dedans">
     <span class="etiq" style="display:inline-block">Explore Partnering</span>
-    <h2 style="margin-top:1.25rem">Let&rsquo;s discuss how Signal Shift can fit into your client work or advisory offering.</h2>
+    <h2 style="margin-top:1.25rem">What&rsquo;s your client trying to figure out right now?</h2>
+    <p class="lead prose">Let&rsquo;s discuss whether an independent Pressure Test could help.</p>
     <div class="boutons">
-      <a class="cta cta--plein" href="https://calendly.com/tscally/call">Schedule a Conversation &rarr;</a>
+      <a class="cta cta--plein" href="https://calendly.com/tscally/call">Start a Conversation &rarr;</a>
       <a class="cta cta--nu" href="/#exhibit">View a Sample Pressure Test &darr;</a>
     </div>
   </div>
