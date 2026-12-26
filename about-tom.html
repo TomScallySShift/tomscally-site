@@ -259,21 +259,22 @@ blockquote{font-size:clamp(1.5rem,3vw,2.125rem); font-style:italic; font-weight:
 <style>
 /* --- LE HAUT DE SA PAGE: ses mots a gauche, sa photo a droite, comme sur la page de vente
    pour que les deux ecrans se reconnaissent. Sous 960 px la photo passe dessous. */
-.at-haut{display:grid; grid-template-columns:1fr minmax(240px,380px); gap:clamp(2rem,5vw,4rem);
-  align-items:end}
+.at-haut{display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,4vw,3.5rem);
+  align-items:center}  /* photo a la taille de l'accueil (Paul, 26/12/2026) */
+@media(min-width:960px){.at-haut .portrait{margin-top:-4.5rem}}  /* le haut de l'image est vide : la photo remonte d'autant */
 @media(max-width:959px){.at-haut{grid-template-columns:1fr}
   .at-haut .portrait{order:-1; justify-content:flex-start}}
 .portrait{position:relative; display:flex; justify-content:center; align-items:flex-end}
 .portrait::before{content:""; position:absolute; bottom:4%; left:50%;
-  transform:translateX(-50%); width:min(100%,340px); aspect-ratio:1; border-radius:50%;
-  background:radial-gradient(circle,rgba(201,168,76,.20) 0%,rgba(201,168,76,0) 68%)}
-.portrait img{position:relative; z-index:1; width:100%; max-width:380px; height:auto;
+  transform:translateX(-50%); width:116%; height:92%; border-radius:50%;
+  background:radial-gradient(circle, rgba(201,168,76,.26) 0%, rgba(201,168,76,.10) 42%, transparent 68%)}
+.portrait img{position:relative; z-index:1; width:100%; max-width:640px; height:auto;
   display:block;
   -webkit-mask-image:linear-gradient(to bottom, #000 72%, transparent 100%), linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
   -webkit-mask-composite:source-in;
   mask-image:linear-gradient(to bottom, #000 72%, transparent 100%), linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
   mask-composite:intersect}
-@media(max-width:959px){.portrait img{max-width:260px}}
+@media(max-width:959px){.portrait img{max-width:340px} .portrait::before{left:min(50%,170px); width:min(116%,394px)}}
 </style>
 
 <style>
@@ -311,7 +312,7 @@ blockquote{font-size:clamp(1.5rem,3vw,2.125rem); font-style:italic; font-weight:
 <body>
 <nav class="barre"><a class="barre__nom" href="/">Tom Scally <span>Signal Shift</span></a><div class="barre__liens"><a href="/about-tom.html" aria-current="page">About Tom</a><a href="/faq.html">FAQ</a><a href="/partnering.html">Partnering</a><a class="barre__btn" href="https://calendly.com/tscally/call">Schedule a Conversation</a></div></nav>
 
-<section class="bande bande--navy">
+<section class="bande bande--navy" style="overflow:hidden">
   <div class="dedans at-haut">
     <div class="prose">
       <span class="etiq">About</span>
